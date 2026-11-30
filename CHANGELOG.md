@@ -172,6 +172,14 @@
 - **Verification**: Ran `npm run build` (`vite build` -> `80 modules`, `0` errors) and Playwright checks (`1280x800` & `375x812`): verified smooth scroll across all sections, zero elements stuck at `opacity: 0`, smooth Showcase tab transitions, working Polaroid `"Tumpuk Kartu"` toggle, navbar smooth scroll, Portfolio Bot lock/unlock, `0px` horizontal overflow, and `0` console/page errors.
 - **Files touched**: `src/lib/motion-engine.js`, `src/components/portfolio-bot.js`, `src/components/showcase.js`, `src/main.js`, `src/styles/base.css`, `src/styles/animations.css`, `STATE.md`, `CHANGELOG.md`.
 
+## 2026-11-29 — [Public Showcase] Featured (`is_featured`) Auto-Pin Sorting & Visual Highlight
+- **Field Detection & Stable Priority Sorting (`src/components/showcase.js`, `src/lib/portfolio-api.js`)**: Verified `/admin` & Supabase use `is_featured` (already hydrated via `normalizeShowcase()`) and added `isFeaturedItem()` + `prioritizeFeatured()` to pin `is_featured: true` items to the front of every Showcase category tab (`Web & Apps`, `Graphic Design`, `Credentials`, `Video`) and 3D Archive Folder sheet previews while preserving default relative order (`sort_order`, `created_at DESC`) within each group—zero database, SQL, or `/admin` changes.
+- **Bright Bento Featured Badge & Subtle Accent Ring (`src/components/showcase.js`, `src/styles/base.css`)**: Added a top-left `Featured` pill badge (minimalist inline monochrome star SVG on `#FFFFFF` with `#1D4ED8` ink & `1.5px solid #0F172A` border, `6.70:1` WCAG AA contrast, zero collision with top-right `Video` badge) and subtle Cobalt accent border (`#2563EB`) + `2px` soft ring (`.showcase-card.is-featured`) that preserves grid symmetry and smooth GPU hover lift.
+- **Motion & Refresh Sync (`src/components/showcase.js`)**: Triggered `refreshMotion()` (`ScrollTrigger.refresh()`) on `requestAnimationFrame` after tab/filter re-renders so downstream triggers remain calibrated.
+- **Verification**: Ran `npm run build` (`vite build` -> `80 modules`, `0` errors) and Playwright checks (`1280x800` & `375x812`) with visually inspected screenshots: confirmed auto-pin ordering across all 3 category tabs, Cobalt border + `Featured` star badge on featured cards only, smooth GSAP tab transitions (`0` stuck opacity), Showcase Modal & Polaroid Lightbox working, `0px` horizontal overflow, and `0` console/page errors.
+- **Files touched**: `src/components/showcase.js`, `src/lib/portfolio-api.js`, `src/styles/base.css`, `STATE.md`, `CHANGELOG.md`.
+
+
 
 
 

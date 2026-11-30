@@ -758,6 +758,24 @@
     box-shadow: 0 20px 34px -20px rgba(15, 23, 42, 0.32);
   }
 
+  .showcase-card.is-featured {
+    border-color: var(--accent-primary);
+    box-shadow:
+      0 0 0 2px rgba(37, 99, 235, 0.14),
+      0 12px 24px -18px rgba(37, 99, 235, 0.32);
+  }
+
+  .showcase-card.is-featured:hover {
+    border-color: var(--accent-fill-hover);
+    box-shadow:
+      0 0 0 2px rgba(37, 99, 235, 0.22),
+      0 20px 36px -18px rgba(37, 99, 235, 0.38);
+  }
+
+  .showcase-featured-badge {
+    box-shadow: 0 6px 14px -8px rgba(15, 23, 42, 0.45);
+  }
+
   .showcase-card:hover .showcase-thumb-img {
     transform: scale(1.05);
   }

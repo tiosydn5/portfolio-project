@@ -2,10 +2,25 @@ import {
   gsap,
   pauseSmoothScroll,
   prefersReducedMotion,
+  refreshMotion,
   resumeSmoothScroll,
 } from '../lib/motion-engine.js';
 import { assetUrl, createEl, createSvgIcon, safeUrl } from '../lib/sanitize.js';
 import { isVideoItem, parseVideoSource } from '../lib/video-utils.js';
+
+function isFeaturedItem(item) {
+  return Boolean(item?.is_featured ?? item?.featured);
+}
+
+function prioritizeFeatured(list) {
+  const featured = [];
+  const regular = [];
+  for (const item of list) {
+    if (isFeaturedItem(item)) featured.push(item);
+    else regular.push(item);
+  }
+  return [...featured, ...regular];
+}
 
 const CATEGORY_META = {
   project: {
@@ -484,9 +499,12 @@ export function initShowcase({ items = [] }) {
 
     for (const item of filteredItems) {
       const hasVideo = isVideoItem(item);
+      const isFeatured = isFeaturedItem(item);
       const card = createEl('article', {
-        className:
-          'showcase-card rounded-[24px] bg-[#FFFFFF] border-[1.5px] border-[#0F172A] hover:border-[#2563EB] overflow-hidden flex flex-col justify-between',
+        className: isFeatured
+          ? 'showcase-card is-featured rounded-[24px] bg-[#FFFFFF] border-[1.5px] border-[#2563EB] hover:border-[#1D4ED8] overflow-hidden flex flex-col justify-between'
+          : 'showcase-card rounded-[24px] bg-[#FFFFFF] border-[1.5px] border-[#0F172A] hover:border-[#2563EB] overflow-hidden flex flex-col justify-between',
+        ...(isFeatured ? { dataset: { featured: 'true' } } : {}),
       });
 
       const thumbWrap = createEl('div', {
@@ -505,6 +523,33 @@ export function initShowcase({ items = [] }) {
         },
       });
       thumbWrap.appendChild(img);
+
+      if (isFeatured) {
+        const featuredBadge = createEl(
+          'span',
+          {
+            className:
+              'showcase-featured-badge absolute top-3 left-3 inline-flex items-center gap-1.5 font-mono-tabular text-xs font-semibold px-2.5 py-1 rounded-full bg-[#FFFFFF] text-[#1D4ED8] border-[1.5px] border-[#0F172A] pointer-events-none',
+          },
+          createSvgIcon({
+            className: 'w-3 h-3 shrink-0',
+            fill: 'currentColor',
+            stroke: 'currentColor',
+            strokeWidth: '1.6',
+            shapes: [
+              {
+                tag: 'polygon',
+                attrs: {
+                  points:
+                    '12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2',
+                },
+              },
+            ],
+          }),
+          createEl('span', { text: 'Featured' })
+        );
+        thumbWrap.appendChild(featuredBadge);
+      }
 
       if (hasVideo) {
         const videoBadge = createEl(
@@ -597,8 +642,14 @@ export function initShowcase({ items = [] }) {
       renderedCards.push(card);
     }
 
+    const shouldRefreshTriggers = hasInitializedCards;
     trackEl.scrollTo({ left: 0, behavior: 'auto' });
-    window.requestAnimationFrame(updateCarouselButtons);
+    window.requestAnimationFrame(() => {
+      updateCarouselButtons();
+      if (shouldRefreshTriggers) {
+        refreshMotion();
+      }
+    });
 
     if (animateEntrance && hasInitializedCards && renderedCards.length > 0 && !prefersReducedMotion()) {
       const visibleWave = renderedCards.slice(0, 6);
@@ -631,10 +682,11 @@ export function initShowcase({ items = [] }) {
   }
 
   function renderActiveView(animateCards = true) {
-    const categoryItems =
+    const rawCategoryItems =
       activeCategory === 'video'
         ? items.filter((item) => isVideoItem(item))
         : items.filter((item) => item.category === activeCategory && !isVideoItem(item));
+    const categoryItems = prioritizeFeatured(rawCategoryItems);
     renderFilters(categoryItems);
 
     const filtered =

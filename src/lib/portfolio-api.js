@@ -27,7 +27,11 @@ const FOLDER_META = [
 
 export function buildFoldersFromShowcase(items = [], isLive = false) {
   return FOLDER_META.map((meta) => {
-    const group = items.filter((item) => item.category === meta.category && !isVideoItem(item));
+    const rawGroup = items.filter((item) => item.category === meta.category && !isVideoItem(item));
+    const group = [
+      ...rawGroup.filter((item) => Boolean(item.is_featured ?? item.featured)),
+      ...rawGroup.filter((item) => !Boolean(item.is_featured ?? item.featured)),
+    ];
     const hasRealWork = group.some((item) => !item.isSample);
     const countLabel =
       isLive || hasRealWork ? `${group.length} karya` : `${group.length} pratinjau`;
