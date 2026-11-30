@@ -441,8 +441,8 @@ export function initShowcase({ items = [] }) {
       const isActive = activeTag === tag;
       const btn = createEl('button', {
         className: isActive
-          ? 'min-h-[44px] px-4 rounded-xl text-xs font-mono-tabular font-semibold bg-[#0B0F19] text-[#FFFFFF] border-[1.5px] border-[#0F172A] transition-colors'
-          : 'min-h-[44px] px-4 rounded-xl text-xs font-mono-tabular font-semibold bg-[#FFFFFF] text-[#0B0F19] border-[1.5px] border-[#0F172A] hover:bg-[#DBEAFE] transition-colors',
+          ? 'showcase-filter-chip is-active font-semibold bg-[#0B0F19] text-[#FFFFFF] border-[1.5px] border-[#0F172A] transition-colors'
+          : 'showcase-filter-chip font-semibold bg-[#FFFFFF] text-[#0B0F19] border-[1.5px] border-[#0F172A] hover:bg-[#DBEAFE] transition-colors',
         text: tag === 'ALL' ? 'Semua' : tag,
         attrs: {
           type: 'button',

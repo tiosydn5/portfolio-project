@@ -738,21 +738,33 @@
     border-radius: 9999px;
   }
 
+  .showcase-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 4px 13px;
+    border-radius: 9999px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
   @media (max-width: 639px) {
     .showcase-filters-mobile {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
+      flex-wrap: wrap;
+      gap: 4px;
     }
 
-    .showcase-filters-mobile::-webkit-scrollbar {
-      display: none;
-    }
-
-    .showcase-filters-mobile > button {
-      flex-shrink: 0;
+    .showcase-filter-chip {
+      min-height: 26px;
+      padding: 2px 8.5px;
+      border-radius: 9999px;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      letter-spacing: -0.01em;
+      border-width: 1.25px;
     }
 
     .guestbook-scroll {
