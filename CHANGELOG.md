@@ -179,6 +179,13 @@
 - **Verification**: Ran `npm run build` (`vite build` -> `80 modules`, `0` errors) and Playwright checks (`1280x800` & `375x812`) with visually inspected screenshots: confirmed auto-pin ordering across all 3 category tabs, Cobalt border + `Featured` star badge on featured cards only, smooth GSAP tab transitions (`0` stuck opacity), Showcase Modal & Polaroid Lightbox working, `0px` horizontal overflow, and `0` console/page errors.
 - **Files touched**: `src/components/showcase.js`, `src/lib/portfolio-api.js`, `src/styles/base.css`, `STATE.md`, `CHANGELOG.md`.
 
+## 2026-11-29 — [About / Core Stack Card] Edge-to-Edge Bento Header Divider & Spacing Polish
+- **Edge-to-Edge Horizontal Divider (`index.html`)**: Removed outer padding from the `Core Stack & Creative Tools` Bento tile (`overflow-hidden flex flex-col`) so the header row (`CORE STACK` + `Core Stack & Creative Tools` + `HOVER TO PAUSE`) renders a full-width `border-b-[1.5px] border-[#0F172A]` matching the outer card border from left edge to right edge.
+- **Balanced Vertical Framing (`index.html`)**: Applied `px-5 sm:px-6 py-3.5 sm:py-4` to the header bar and `px-5 sm:px-6 py-4 sm:py-5 flex-1 flex items-center min-w-0` around `.tech-marquee-viewport`, eliminating excessive blank space while keeping left/right marquee fade masks cleanly clear of the horizontal divider—zero changes to the 9 stack items, marquee speed, colors, Supabase, or `/admin`.
+- **Verification**: Ran `npm run build` (`vite build` -> `80 modules`, `0` errors) and Playwright checks (`1280x800` & `375x812`) with visually inspected screenshots: confirmed 0px edge gap on divider, matching `#0F172A` border thickness/color, clean spacing above marquee pills (`9 + 9`), `0px` horizontal overflow, and `0` console/page errors.
+- **Files touched**: `index.html`, `STATE.md`, `CHANGELOG.md`.
+
+
 
 
 
