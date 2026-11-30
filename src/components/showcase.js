@@ -512,7 +512,8 @@ export function initShowcase({ items = [] }) {
       });
 
       const img = createEl('img', {
-        className: 'showcase-thumb-img w-full h-auto aspect-[16/10] object-contain p-2 block',
+        className:
+          'showcase-thumb-img w-full h-auto aspect-[16/9] sm:aspect-[16/10] object-contain p-1.5 sm:p-2 block',
         attrs: {
           src: safeUrl(item.thumbnail_url) || assetUrl('/assets/showcase/project-atelier.svg'),
           alt: `Thumbnail ${item.title}`,
@@ -529,7 +530,7 @@ export function initShowcase({ items = [] }) {
           'span',
           {
             className:
-              'showcase-featured-badge absolute top-3 left-3 inline-flex items-center gap-1.5 font-mono-tabular text-xs font-semibold px-2.5 py-1 rounded-full bg-[#FFFFFF] text-[#1D4ED8] border-[1.5px] border-[#0F172A] pointer-events-none',
+              'showcase-featured-badge absolute top-2.5 left-2.5 sm:top-3 sm:left-3 inline-flex items-center gap-1.5 font-mono-tabular text-xs font-semibold px-2.5 py-0.5 sm:py-1 rounded-full bg-[#FFFFFF] text-[#1D4ED8] border-[1.5px] border-[#0F172A] pointer-events-none',
           },
           createSvgIcon({
             className: 'w-3 h-3 shrink-0',
@@ -556,7 +557,7 @@ export function initShowcase({ items = [] }) {
           'span',
           {
             className:
-              'absolute top-3 right-3 inline-flex items-center gap-1.5 font-mono-tabular text-xs font-semibold px-2.5 py-1 rounded-full bg-[#0B0F19]/90 text-[#FFFFFF] border border-[#FFFFFF]/30 pointer-events-none',
+              'absolute top-2.5 right-2.5 sm:top-3 sm:right-3 inline-flex items-center gap-1.5 font-mono-tabular text-xs font-semibold px-2.5 py-0.5 sm:py-1 rounded-full bg-[#0B0F19]/90 text-[#FFFFFF] border border-[#FFFFFF]/30 pointer-events-none',
           },
           createSvgIcon({
             className: 'w-3 h-3',
@@ -570,8 +571,10 @@ export function initShowcase({ items = [] }) {
         thumbWrap.appendChild(videoBadge);
       }
 
-      const body = createEl('div', { className: 'p-5 flex-1 flex flex-col justify-between gap-4' });
-      const topContent = createEl('div', { className: 'space-y-2.5' });
+      const body = createEl('div', {
+        className: 'p-3.5 sm:p-5 flex-1 flex flex-col justify-between gap-2.5 sm:gap-4',
+      });
+      const topContent = createEl('div', { className: 'space-y-1.5 sm:space-y-2.5' });
 
       const metaRow = createEl(
         'div',
@@ -588,12 +591,12 @@ export function initShowcase({ items = [] }) {
       );
 
       const titleEl = createEl('h3', {
-        className: 'font-display text-lg font-bold text-[#0B0F19] leading-snug',
+        className: 'font-display text-base sm:text-lg font-bold text-[#0B0F19] leading-snug',
         text: item.title,
       });
 
       const subtitleEl = createEl('p', {
-        className: 'text-sm text-[#475569] leading-relaxed',
+        className: 'text-xs sm:text-sm text-[#475569] leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none',
         text: item.subtitle || '',
       });
 

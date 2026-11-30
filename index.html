@@ -193,11 +193,11 @@
       <section
         id="home"
         data-nav-section="home"
-        class="hero-section-clip pt-6 sm:pt-28 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-8 bg-[#F4F6FA]"
+        class="hero-section-clip pt-3 sm:pt-28 pb-5 sm:pb-14 px-3 sm:px-6 lg:px-8 bg-[#F4F6FA]"
       >
-        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-4 items-stretch">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-2.5 lg:gap-4 items-stretch">
           <!-- Hero Tile 1 (lg:8x2): Obsidian Focal Parallax Stage -->
-          <article data-hero-tile class="bento-tile bento-obsidian rounded-[28px] relative overflow-hidden lg:col-span-8 lg:row-span-2 p-6 sm:p-8 flex flex-col justify-between min-h-[470px] sm:min-h-[540px]">
+          <article data-hero-tile class="bento-tile bento-obsidian rounded-[24px] sm:rounded-[28px] relative overflow-hidden lg:col-span-8 lg:row-span-2 p-3.5 sm:p-8 flex flex-col justify-between min-h-[296px] sm:min-h-[540px]">
             <!-- Layer 1: Blueprint coordinate grid + single focal cobalt depth -->
             <div
               class="hero-radial-depth absolute inset-0 z-10 hero-coord-grid pointer-events-none"
@@ -209,23 +209,23 @@
               style="background: radial-gradient(circle at 50% 48%, rgba(37, 99, 235, 0.24) 0%, rgba(11, 15, 25, 0) 64%);"
             ></div>
 
-            <!-- Layer 3 Left/Right Framing Plates -->
+            <!-- Layer 3 Left/Right Framing Plates (visible on mobile & desktop) -->
             <div
-              class="hero-frame-left hidden sm:block absolute left-5 top-20 w-16 h-32 pointer-events-none z-30"
+              class="hero-frame-left absolute left-3 sm:left-5 top-16 sm:top-20 w-8 sm:w-16 h-14 sm:h-32 pointer-events-none z-30"
               aria-hidden="true"
             >
-              <div class="hero-frame-edge hero-frame-edge-left w-full h-full border-l-2 border-t-2 border-[rgba(96,165,250,0.52)] rounded-tl-2xl"></div>
+              <div class="hero-frame-edge hero-frame-edge-left w-full h-full border-l-2 border-t-2 border-[rgba(96,165,250,0.52)] rounded-tl-xl sm:rounded-tl-2xl"></div>
             </div>
             <div
-              class="hero-frame-right hidden sm:block absolute right-5 bottom-20 w-16 h-32 pointer-events-none z-30"
+              class="hero-frame-right absolute right-3 sm:right-5 bottom-10 sm:bottom-20 w-8 sm:w-16 h-14 sm:h-32 pointer-events-none z-30"
               aria-hidden="true"
             >
-              <div class="hero-frame-edge hero-frame-edge-right w-full h-full border-r-2 border-b-2 border-[rgba(96,165,250,0.52)] rounded-br-2xl"></div>
+              <div class="hero-frame-edge hero-frame-edge-right w-full h-full border-r-2 border-b-2 border-[rgba(96,165,250,0.52)] rounded-br-xl sm:rounded-br-2xl"></div>
             </div>
 
             <!-- Top Bar: Outlined Pill + Location + Circular Jump Action -->
-            <div class="hero-meta-strip relative z-30 flex items-center justify-between gap-3">
-              <div class="flex flex-wrap items-center gap-2.5">
+            <div class="hero-meta-strip relative z-30 flex items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
                 <span class="bento-pill bento-pill-dark">PORTFOLIO · 2026</span>
                 <span id="hero-location" class="font-mono-tabular text-xs text-[#CBD5E1]">
                   Jakarta, Indonesia
@@ -244,18 +244,18 @@
             </div>
 
             <!-- Midground Name Rise (Masked Intro Reveal) + Foreground Cutout Portrait -->
-            <div class="relative z-20 flex-1 flex flex-col justify-end pt-6">
-              <div class="hero-title-rise text-center pointer-events-none select-none mb-2 sm:-mb-10">
+            <div class="relative z-20 flex-1 flex flex-col justify-end pt-2 sm:pt-6">
+              <div class="hero-title-rise text-center pointer-events-none select-none -mb-3.5 sm:-mb-10">
                 <div class="overflow-hidden">
-                  <p id="hero-full-name" class="hero-mask-line text-sm sm:text-base font-medium text-[#CBD5E1] mb-1">
+                  <p id="hero-full-name" class="hero-mask-line text-xs sm:text-base font-medium text-[#CBD5E1] mb-0.5 sm:mb-1">
                     Muhammad Syahdan Satrio Kuncoro
                   </p>
                 </div>
-                <div class="overflow-hidden pt-1">
+                <div class="overflow-hidden pt-0.5 sm:pt-1">
                   <h1
                     id="hero-display-name"
                     class="hero-mask-line font-display font-bold uppercase text-[#FFFFFF] leading-[0.88] tracking-[-0.04em]"
-                    style="font-size: clamp(2.85rem, 8.2vw, 6.25rem);"
+                    style="font-size: clamp(2.35rem, 8.2vw, 6.25rem);"
                   >
                     SATRIO
                   </h1>
@@ -263,7 +263,7 @@
               </div>
 
               <div class="relative z-30 flex justify-center">
-                <figure class="hero-cutout-fg w-full max-w-[230px] sm:max-w-[270px] lg:max-w-[300px] m-0">
+                <figure class="hero-cutout-fg w-full max-w-[144px] sm:max-w-[270px] lg:max-w-[300px] m-0">
                   <img
                     id="hero-cutout-img"
                     src="%BASE_URL%assets/hero-cutout-placeholder.svg"
@@ -280,8 +280,8 @@
           </article>
 
           <!-- Hero Tile 2 (lg:4): Soft Sky Blue Discipline Card -->
-          <article data-hero-side-tile class="bento-tile bento-sky bento-tile-hover lg:col-span-4 p-6 flex flex-col justify-between gap-5">
-            <div class="flex items-center justify-between gap-3">
+          <article data-hero-side-tile class="bento-tile bento-sky bento-tile-hover lg:col-span-4 p-3.5 sm:p-6 flex flex-col justify-between gap-2.5 sm:gap-5">
+            <div class="flex items-center justify-between gap-2.5">
               <span class="bento-pill">DISCIPLINES</span>
               <a
                 href="#portfolio"
@@ -295,15 +295,15 @@
               </a>
             </div>
 
-            <div class="space-y-4">
-              <p class="text-base sm:text-lg font-medium text-[#0B0F19] leading-relaxed">
+            <div class="space-y-2.5 sm:space-y-4">
+              <p class="text-base sm:text-lg font-medium text-[#0B0F19] leading-snug sm:leading-relaxed">
                 Fokus pada <strong class="font-semibold">Web Development</strong>,
                 <strong class="font-semibold">Graphic Design</strong>, dan
                 <strong class="font-semibold">Motion Graphics</strong> dengan
                 pendekatan struktur presisi dan ritme visual yang bersih.
               </p>
 
-              <dl class="pt-3 border-t border-[rgba(15,23,42,0.16)] grid grid-cols-2 gap-3 text-left">
+              <dl class="pt-2 sm:pt-3 border-t border-[rgba(15,23,42,0.16)] grid grid-cols-2 gap-2.5 text-left">
                 <div>
                   <dt class="font-mono-tabular text-xs text-[#334155]">BASE</dt>
                   <dd class="text-sm font-semibold text-[#0B0F19] mt-0.5">Jakarta, ID</dd>
@@ -317,8 +317,8 @@
           </article>
 
           <!-- Hero Tile 3 (lg:4): Electric Cobalt Quick Access Card -->
-          <article data-hero-side-tile class="bento-tile bento-cobalt bento-tile-hover lg:col-span-4 p-6 flex flex-col justify-between gap-5">
-            <div class="flex items-center justify-between gap-3">
+          <article data-hero-side-tile class="bento-tile bento-cobalt bento-tile-hover lg:col-span-4 p-3.5 sm:p-6 flex flex-col justify-between gap-2.5 sm:gap-5">
+            <div class="flex items-center justify-between gap-2.5">
               <span class="bento-pill bento-pill-cobalt">QUICK ACCESS</span>
               <a
                 href="#contact"
@@ -332,13 +332,13 @@
               </a>
             </div>
 
-            <div class="space-y-4">
-              <h2 class="font-display text-2xl font-bold text-[#FFFFFF] leading-tight">
+            <div class="space-y-2.5 sm:space-y-4">
+              <h2 class="font-display text-lg sm:text-2xl font-bold text-[#FFFFFF] leading-tight">
                 Eksplorasi profil, arsip karya, dan ruang diskusi.
               </h2>
-              <div class="flex flex-wrap items-center gap-2.5 pt-1">
-                <a href="#about" class="btn-editorial-outline">Kenali Profil</a>
-                <a href="#portfolio" class="btn-editorial-ink">Lihat Showcase</a>
+              <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 pt-0.5 sm:pt-1">
+                <a href="#about" class="btn-editorial-outline px-3 sm:px-[18px] text-sm sm:text-[0.9375rem]">Kenali Profil</a>
+                <a href="#portfolio" class="btn-editorial-ink px-3 sm:px-[18px] text-sm sm:text-[0.9375rem]">Lihat Showcase</a>
               </div>
             </div>
           </article>
@@ -351,15 +351,15 @@
       <section
         id="about"
         data-nav-section="about"
-        class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#F4F6FA]"
+        class="py-6 sm:py-20 px-3 sm:px-6 lg:px-8 bg-[#F4F6FA]"
       >
-        <div class="max-w-6xl mx-auto space-y-10">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-[1.5px] border-[#0F172A] pb-5">
+        <div class="max-w-6xl mx-auto space-y-4 sm:space-y-10">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4 border-b-[1.5px] border-[#0F172A] pb-3 sm:pb-5">
             <div>
-              <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#0B0F19]">
+              <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#0B0F19]">
                 About &amp; Capabilities
               </h2>
-              <p class="text-base text-[#475569] mt-1.5 max-w-2xl">
+              <p class="text-base text-[#475569] mt-0.5 sm:mt-1.5 max-w-2xl leading-snug sm:leading-normal">
                 Profil ringkas, portrait dual-layer interaktif, riwayat, perangkat kerja, dan direktori karya.
               </p>
             </div>
@@ -369,12 +369,12 @@
           </div>
 
           <!-- BLOK A: PROFILE BOARD (Identity + Telemetry + Locked 4:5 Spotlight + Core Stack Marquee) -->
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 items-stretch">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-2.5 sm:gap-4 items-stretch">
             <!-- Tile A1 (Row 1, Cols 1-5): Crisp White Identity & Bio -->
-            <article data-bento-reveal class="bento-tile bento-white bento-tile-hover md:col-span-1 lg:col-span-5 p-6 flex flex-col justify-between gap-5">
-              <div class="space-y-4">
-                <div class="flex items-center justify-between gap-3">
-                  <div class="flex items-center gap-2.5">
+            <article data-bento-reveal class="bento-tile bento-white bento-tile-hover md:col-span-1 lg:col-span-5 p-3.5 sm:p-6 flex flex-col justify-between gap-3 sm:gap-5">
+              <div class="space-y-2.5 sm:space-y-4">
+                <div class="flex items-center justify-between gap-2.5">
+                  <div class="flex items-center gap-2">
                     <span class="bento-pill">PROFILE</span>
                     <span id="profile-handle" class="font-mono-tabular text-xs font-medium text-[#1D4ED8]">@satrio</span>
                   </div>
@@ -393,7 +393,7 @@
                 <div>
                   <h3
                     id="profile-display-name"
-                    class="font-display text-2xl sm:text-3xl font-bold text-[#0B0F19]"
+                    class="font-display text-xl sm:text-3xl font-bold text-[#0B0F19]"
                   >
                     Satrio
                   </h3>
@@ -406,20 +406,20 @@
                   Web Development, Graphic Design, Motion Graphics
                 </p>
 
-                <p id="profile-bio" class="text-sm sm:text-base text-[#475569] leading-relaxed">
+                <p id="profile-bio" class="text-base text-[#475569] leading-snug sm:leading-relaxed">
                   Mengerjakan antarmuka web modern, sistem visual grafis, dan motion graphics dengan perhatian pada tipografi, struktur layout, serta presisi gerak.
                 </p>
               </div>
 
-              <div class="flex flex-wrap items-center gap-2.5 pt-4 border-t border-[rgba(15,23,42,0.14)]">
-                <a href="#portfolio" class="btn-cobalt">Buka Arsip Karya</a>
-                <a href="#contact" class="btn-editorial-outline">Kirim Pesan</a>
+              <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 pt-3 sm:pt-4 border-t border-[rgba(15,23,42,0.14)]">
+                <a href="#portfolio" class="btn-cobalt px-3 sm:px-5 text-sm sm:text-[0.9375rem]">Buka Arsip Karya</a>
+                <a href="#contact" class="btn-editorial-outline px-3 sm:px-[18px] text-sm sm:text-[0.9375rem]">Kirim Pesan</a>
               </div>
             </article>
 
-            <!-- Tile A2 (Row 1, Cols 6-8): Electric Cobalt Live WIB Telemetry -->
-            <article data-bento-reveal class="bento-tile bento-cobalt bento-tile-hover md:col-span-1 lg:col-span-3 p-5 sm:p-6 flex flex-col justify-between gap-4">
-              <div class="space-y-4">
+            <!-- Tile A2 (Row 1, Cols 6-8): Electric Cobalt Live WIB Telemetry (Compact 2-col on mobile) -->
+            <article data-bento-reveal class="bento-tile bento-cobalt bento-tile-hover md:col-span-1 lg:col-span-3 p-3.5 sm:p-6 flex flex-col justify-between gap-2.5 sm:gap-4">
+              <div class="space-y-2.5 sm:space-y-4">
                 <div class="flex items-center justify-between gap-2">
                   <span class="bento-pill bento-pill-cobalt">JAKARTA WIB</span>
                   <a
@@ -434,31 +434,33 @@
                   </a>
                 </div>
 
-                <div>
-                  <p class="font-mono-tabular text-xs text-[#FFFFFF]">Local Time · UTC+07</p>
-                  <p
-                    id="telemetry-clock"
-                    class="font-mono-tabular text-2xl font-semibold text-[#FFFFFF] mt-1"
-                  >
-                    00:00:00 WIB
-                  </p>
-                </div>
+                <div class="grid grid-cols-2 sm:block gap-2.5 pt-0.5 sm:pt-0">
+                  <div>
+                    <p class="font-mono-tabular text-xs text-[#FFFFFF]">Local Time · UTC+07</p>
+                    <p
+                      id="telemetry-clock"
+                      class="font-mono-tabular text-base sm:text-2xl font-semibold text-[#FFFFFF] mt-0.5 sm:mt-1"
+                    >
+                      00:00:00 WIB
+                    </p>
+                  </div>
 
-                <div class="pt-3 border-t border-[rgba(255,255,255,0.3)]">
-                  <p class="font-mono-tabular text-xs text-[#FFFFFF]">Base Location</p>
-                  <p id="profile-location" class="text-base font-semibold text-[#FFFFFF] mt-0.5">
-                    Jakarta, Indonesia
-                  </p>
-                  <p class="font-mono-tabular text-xs text-[#FFFFFF] mt-1">
-                    Remote Friendly · ID
-                  </p>
+                  <div class="border-l sm:border-l-0 sm:border-t border-[rgba(255,255,255,0.3)] pl-2.5 sm:pl-0 sm:pt-3 sm:mt-4">
+                    <p class="font-mono-tabular text-xs text-[#FFFFFF]">Base Location</p>
+                    <p id="profile-location" class="text-sm sm:text-base font-semibold text-[#FFFFFF] mt-0.5">
+                      Jakarta, Indonesia
+                    </p>
+                    <p class="font-mono-tabular text-xs text-[#FFFFFF] mt-0.5 sm:mt-1">
+                      Remote Friendly · ID
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <div class="bg-[#FFFFFF] text-[#0B0F19] border-[1.5px] border-[#0F172A] rounded-2xl px-3.5 py-2.5 flex items-start gap-2.5">
+              <div class="bg-[#FFFFFF] text-[#0B0F19] border-[1.5px] border-[#0F172A] rounded-2xl px-3 py-1.5 sm:px-3.5 sm:py-2.5 flex items-center sm:items-start gap-2">
                 <span
                   id="profile-availability-dot"
-                  class="mt-1.5 w-2.5 h-2.5 rounded-full bg-[#10B981] shrink-0"
+                  class="sm:mt-1.5 w-2.5 h-2.5 rounded-full bg-[#10B981] shrink-0"
                   aria-hidden="true"
                 ></span>
                 <div class="min-w-0">
@@ -471,7 +473,7 @@
             </article>
 
             <!-- Tile A3 (Rows 1-2, Cols 9-12): Obsidian Anchor Dual-Layer Spotlight (Locked 4:5 Portrait) -->
-            <article data-bento-reveal class="bento-tile bento-obsidian md:col-span-2 lg:col-span-4 lg:row-span-2 p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <article data-bento-reveal class="bento-tile bento-obsidian md:col-span-2 lg:col-span-4 lg:row-span-2 p-3.5 sm:p-6 flex flex-col justify-between gap-2.5 sm:gap-4">
               <div class="flex items-center justify-between gap-2">
                 <span class="bento-pill bento-pill-dark">DUAL LAYER</span>
                 <span
@@ -484,7 +486,7 @@
 
               <div
                 id="spotlight-stage"
-                class="spotlight-stage aspect-[4/5] w-full max-w-[330px] mx-auto border border-[rgba(248,250,252,0.2)]"
+                class="spotlight-stage aspect-[4/5] w-full max-w-[186px] sm:max-w-[330px] mx-auto border border-[rgba(248,250,252,0.2)]"
               >
                 <img
                   id="avatar-normal-img"
@@ -510,15 +512,15 @@
                 </div>
               </div>
 
-              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <p class="text-xs text-[#CBD5E1] leading-snug max-w-[180px]">
-                  Arahkan kursor atau sentuh portrait untuk membuka layer wireframe.
+              <div class="flex items-center justify-between gap-2.5 pt-0.5 sm:pt-1">
+                <p class="text-xs text-[#CBD5E1] leading-snug max-w-[170px]">
+                  Sentuh portrait untuk membuka layer wireframe.
                 </p>
                 <button
                   id="spotlight-toggle"
                   type="button"
                   aria-pressed="false"
-                  class="btn-cobalt text-xs px-3.5 shrink-0"
+                  class="btn-cobalt text-xs px-3 shrink-0"
                 >
                   Reveal Alter-Ego
                 </button>
@@ -527,10 +529,10 @@
 
             <!-- Tile A4 (Row 2, Cols 1-8): Soft Sky Blue Core Stack Infinite Kinetic Marquee -->
             <article data-bento-reveal class="bento-tile bento-sky md:col-span-2 lg:col-span-8 overflow-hidden flex flex-col">
-              <div class="px-5 sm:px-6 py-3.5 sm:py-4 border-b-[1.5px] border-[#0F172A] flex items-center justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-3">
+              <div class="px-3.5 sm:px-6 py-2.5 sm:py-4 border-b-[1.5px] border-[#0F172A] flex items-center justify-between gap-2.5">
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                   <span class="bento-pill">CORE STACK</span>
-                  <h3 class="font-display text-xl font-bold text-[#0B0F19]">
+                  <h3 class="font-display text-base sm:text-xl font-bold text-[#0B0F19]">
                     Core Stack &amp; Creative Tools
                   </h3>
                 </div>
@@ -539,7 +541,7 @@
                 </span>
               </div>
 
-              <div class="px-5 sm:px-6 py-4 sm:py-5 flex-1 flex items-center min-w-0">
+              <div class="px-3.5 sm:px-6 py-3 sm:py-5 flex-1 flex items-center min-w-0">
                 <div class="tech-marquee-viewport" aria-label="Daftar teknologi dan alat kreatif utama">
                   <ul id="tech-stack-grid" class="tech-marquee-track"></ul>
                 </div>
@@ -548,13 +550,13 @@
           </div>
 
           <!-- BLOK B: JOURNEY & DIRECTORIES (Education + Experience + Full-Width 12-Col 3D Folders) -->
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 items-stretch pt-2">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-2.5 sm:gap-4 items-stretch pt-1 sm:pt-2">
             <!-- Tile B1 (Cols 1-5): Soft Periwinkle Education -->
-            <article data-bento-reveal class="bento-tile bento-periwinkle bento-tile-hover md:col-span-1 lg:col-span-5 p-5 sm:p-6 flex flex-col justify-start gap-3">
-              <div class="flex items-center justify-between gap-2 pb-3 border-b border-[rgba(15,23,42,0.14)]">
+            <article data-bento-reveal class="bento-tile bento-periwinkle bento-tile-hover md:col-span-1 lg:col-span-5 p-3.5 sm:p-6 flex flex-col justify-start gap-2 sm:gap-3">
+              <div class="flex items-center justify-between gap-2 pb-2 sm:pb-3 border-b border-[rgba(15,23,42,0.14)]">
                 <div>
                   <span class="bento-pill">EDUCATION</span>
-                  <h3 class="font-display text-xl font-bold text-[#0B0F19] mt-2">Education</h3>
+                  <h3 class="font-display text-lg sm:text-xl font-bold text-[#0B0F19] mt-1 sm:mt-2">Education</h3>
                 </div>
                 <span class="bento-circle-emblem bg-[#FFFFFF] text-[#1D4ED8]" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
@@ -567,11 +569,11 @@
             </article>
 
             <!-- Tile B2 (Cols 6-12): Crisp White Experience -->
-            <article data-bento-reveal class="bento-tile bento-white bento-tile-hover md:col-span-1 lg:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4">
-              <div class="flex items-center justify-between gap-2 pb-3 border-b border-[rgba(15,23,42,0.14)]">
+            <article data-bento-reveal class="bento-tile bento-white bento-tile-hover md:col-span-1 lg:col-span-7 p-3.5 sm:p-6 flex flex-col justify-between gap-2.5 sm:gap-4">
+              <div class="flex items-center justify-between gap-2 pb-2 sm:pb-3 border-b border-[rgba(15,23,42,0.14)]">
                 <div>
                   <span class="bento-pill">EXPERIENCE</span>
-                  <h3 class="font-display text-xl font-bold text-[#0B0F19] mt-2">Experience</h3>
+                  <h3 class="font-display text-lg sm:text-xl font-bold text-[#0B0F19] mt-1 sm:mt-2">Experience</h3>
                 </div>
                 <span class="font-mono-tabular text-xs font-medium text-[#334155]">
                   SCROLL LOG
@@ -599,15 +601,15 @@
             </article>
 
             <!-- Tile B3 (Full-Width 12-Col Row): Soft Sky Blue 3D Archive Directories -->
-            <article data-bento-reveal class="bento-tile bento-sky md:col-span-2 lg:col-span-12 p-6 sm:p-8 flex flex-col justify-between gap-6">
-              <div class="flex items-start justify-between gap-4">
+            <article data-bento-reveal class="bento-tile bento-sky md:col-span-2 lg:col-span-12 p-3.5 sm:p-8 flex flex-col justify-between gap-3 sm:gap-6">
+              <div class="flex items-start justify-between gap-2.5 sm:gap-4">
                 <div>
                   <span class="bento-pill bg-[#FFFFFF]">DIRECTORIES</span>
-                  <h3 class="font-display text-2xl font-bold text-[#0B0F19] mt-2.5">
+                  <h3 class="font-display text-lg sm:text-2xl font-bold text-[#0B0F19] mt-1.5 sm:mt-2.5">
                     Archive Directories
                   </h3>
-                  <p class="text-sm sm:text-base text-[#334155] mt-1">
-                    Arahkan kursor atau fokus keyboard untuk mengintip arsip, lalu klik folder untuk membuka tab Showcase.
+                  <p class="text-sm sm:text-base text-[#334155] mt-0.5 sm:mt-1">
+                    Geser atau klik folder untuk langsung membuka tab kategori Showcase.
                   </p>
                 </div>
                 <a
@@ -624,7 +626,7 @@
 
               <div
                 id="folders-grid"
-                class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2"
+                class="folders-mobile-deck grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-6 pt-0.5 sm:pt-2"
               ></div>
             </article>
           </div>
@@ -637,12 +639,12 @@
       <section
         id="portfolio"
         data-nav-section="portfolio"
-        class="bg-[#F4F6FA] text-[#0B0F19] pb-16 sm:pb-20"
+        class="bg-[#F4F6FA] text-[#0B0F19] pb-7 sm:pb-20"
       >
         <!-- Kinetic Typography Bridge -->
-        <div id="kinetic-bridge" class="kinetic-bridge-band pt-10 pb-8 sm:pt-14 sm:pb-10 px-4 sm:px-6 lg:px-8 border-t-[1.5px] border-b-[1.5px] border-[#0F172A]">
-          <div class="max-w-6xl mx-auto space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="kinetic-bridge" class="kinetic-bridge-band pt-5 pb-4 sm:pt-14 sm:pb-10 px-3 sm:px-6 lg:px-8 border-t-[1.5px] border-b-[1.5px] border-[#0F172A]">
+          <div class="max-w-6xl mx-auto space-y-2 sm:space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
               <span class="bento-pill">SHOWCASE ARCHIVE</span>
               <span id="showcase-source-badge" class="font-mono-tabular text-xs font-medium text-[#1D4ED8]">
                 ARCHIVE · 23 KARYA
@@ -651,14 +653,14 @@
             <p
               id="kinetic-bridge-word"
               class="kinetic-bridge-word font-display font-bold uppercase text-[#0B0F19] leading-[0.88] tracking-[-0.04em] select-none"
-              style="font-size: clamp(3rem, 13.5vw, 10.5rem);"
+              style="font-size: clamp(2.45rem, 13.5vw, 10.5rem);"
               aria-hidden="true"
             >
               PORTFOLIO
             </p>
             <p
               id="kinetic-bridge-sub"
-              class="kinetic-bridge-sub font-mono-tabular text-xs sm:text-sm font-medium uppercase tracking-[0.18em] text-[#1D4ED8] select-none"
+              class="kinetic-bridge-sub font-mono-tabular text-xs sm:text-sm font-medium uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#1D4ED8] select-none"
               aria-hidden="true"
             >
               WEB DEVELOPMENT · GRAPHIC DESIGN · MOTION GRAPHICS
@@ -667,13 +669,13 @@
         </div>
 
         <!-- 3-Tab Showcase Carousel + Filters -->
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 space-y-7">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b-[1.5px] border-[#0F172A] pb-6">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 sm:pt-14 space-y-3.5 sm:space-y-7">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 border-b-[1.5px] border-[#0F172A] pb-3.5 sm:pb-6">
             <div>
-              <h2 class="font-display text-3xl sm:text-5xl font-bold text-[#0B0F19]">
+              <h2 class="font-display text-2xl sm:text-5xl font-bold text-[#0B0F19]">
                 Showcase Archive
               </h2>
-              <p class="text-base text-[#475569] mt-2 max-w-2xl">
+              <p class="text-base text-[#475569] mt-0.5 sm:mt-2 max-w-2xl leading-snug sm:leading-normal">
                 Arsip terkurasi karya Web &amp; Apps, Graphic Design, serta Credentials dan pencapaian pilihan.
               </p>
             </div>
@@ -741,13 +743,13 @@
             id="showcase-tabpanel"
             role="tabpanel"
             aria-labelledby="tab-project"
-            class="space-y-6"
+            class="space-y-3 sm:space-y-6"
           >
             <!-- Filter Bar & Carousel Step Controls -->
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-4">
               <div
                 id="showcase-filters"
-                class="flex flex-wrap items-center gap-2"
+                class="showcase-filters-mobile flex flex-wrap items-center gap-2"
                 role="group"
                 aria-label="Filter tag showcase"
               ></div>
@@ -795,15 +797,15 @@
         </div>
 
         <!-- Exploding Photo Stack inside Bright Periwinkle Bento Container -->
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16">
-          <div data-bento-reveal class="bento-tile bento-periwinkle p-5 sm:p-8 space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 sm:pt-16">
+          <div data-bento-reveal class="bento-tile bento-periwinkle p-3.5 sm:p-8 space-y-3 sm:space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-4">
               <div>
                 <span class="bento-pill bg-[#FFFFFF]">SNAPSHOTS</span>
-                <h3 class="font-display text-2xl sm:text-4xl font-bold text-[#0B0F19] mt-3">
+                <h3 class="font-display text-xl sm:text-4xl font-bold text-[#0B0F19] mt-1.5 sm:mt-3">
                   Visual Snapshots
                 </h3>
-                <p class="text-base text-[#334155] mt-1.5 max-w-2xl">
+                <p class="text-base text-[#334155] mt-0.5 sm:mt-1.5 max-w-2xl leading-snug sm:leading-normal">
                   Kumpulan potongan visual karya, detail antarmuka UI, dan momen eksplorasi pilihan. Klik kartu mana pun untuk inspeksi lightbox.
                 </p>
               </div>
@@ -865,15 +867,15 @@
       <section
         id="contact"
         data-nav-section="contact"
-        class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#F4F6FA] border-t-[1.5px] border-[#0F172A]"
+        class="py-6 sm:py-20 px-3 sm:px-6 lg:px-8 bg-[#F4F6FA] border-t-[1.5px] border-[#0F172A]"
       >
-        <div class="max-w-6xl mx-auto space-y-8">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-[1.5px] border-[#0F172A] pb-5">
+        <div class="max-w-6xl mx-auto space-y-4 sm:space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4 border-b-[1.5px] border-[#0F172A] pb-3 sm:pb-5">
             <div>
-              <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#0B0F19]">
+              <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#0B0F19]">
                 Contact &amp; Live Guestbook
               </h2>
-              <p class="text-base text-[#475569] mt-1.5 max-w-2xl">
+              <p class="text-base text-[#475569] mt-0.5 sm:mt-1.5 max-w-2xl leading-snug sm:leading-normal">
                 Kirim pesan proyek langsung atau tinggalkan catatan singkat di buku tamu publik.
               </p>
             </div>
@@ -882,14 +884,14 @@
             </span>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-4 items-start">
             <!-- Left Column: Direct Contact Form + Find Me & Technical ID Card -->
-            <div class="lg:col-span-5 space-y-4">
-              <article data-bento-reveal id="contact-form-panel" class="bento-tile bento-white p-6 sm:p-7 space-y-5">
-                <div class="flex items-start justify-between gap-3 pb-3 border-b border-[rgba(15,23,42,0.14)]">
+            <div class="lg:col-span-5 space-y-2.5 sm:space-y-4">
+              <article data-bento-reveal id="contact-form-panel" class="bento-tile bento-white p-3.5 sm:p-7 space-y-3 sm:space-y-5">
+                <div class="flex items-start justify-between gap-3 pb-2.5 sm:pb-3 border-b border-[rgba(15,23,42,0.14)]">
                   <div>
                     <span class="bento-pill">CONTACT</span>
-                    <h3 class="font-display text-xl font-bold text-[#0B0F19] mt-2">
+                    <h3 class="font-display text-lg sm:text-xl font-bold text-[#0B0F19] mt-1.5 sm:mt-2">
                       Kirim Pesan Langsung
                     </h3>
                     <p class="text-sm text-[#475569] mt-0.5">
@@ -904,45 +906,47 @@
                   </span>
                 </div>
 
-                <form id="contact-form" novalidate class="space-y-4">
+                <form id="contact-form" novalidate class="space-y-3.5 sm:space-y-4">
                   <div class="honeypot-field" aria-hidden="true">
                     <label for="contact-website">Website</label>
                     <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
                   </div>
 
-                  <div class="space-y-1.5">
-                    <label for="contact-name" class="block text-sm font-semibold text-[#0B0F19]">
-                      Nama
-                    </label>
-                    <input
-                      id="contact-name"
-                      name="sender_name"
-                      type="text"
-                      autocomplete="name"
-                      required
-                      maxlength="80"
-                      placeholder="Nama lengkap Anda"
-                      class="editorial-input"
-                      aria-describedby="contact-name-error"
-                    />
-                    <p id="contact-name-error" role="alert" class="text-xs font-medium text-[#B91C1C]" hidden></p>
-                  </div>
+                  <div class="grid grid-cols-2 sm:grid-cols-1 gap-3 sm:gap-4">
+                    <div class="space-y-1.5">
+                      <label for="contact-name" class="block text-sm font-semibold text-[#0B0F19]">
+                        Nama
+                      </label>
+                      <input
+                        id="contact-name"
+                        name="sender_name"
+                        type="text"
+                        autocomplete="name"
+                        required
+                        maxlength="80"
+                        placeholder="Nama Anda"
+                        class="editorial-input"
+                        aria-describedby="contact-name-error"
+                      />
+                      <p id="contact-name-error" role="alert" class="text-xs font-medium text-[#B91C1C]" hidden></p>
+                    </div>
 
-                  <div class="space-y-1.5">
-                    <label for="contact-email" class="block text-sm font-semibold text-[#0B0F19]">
-                      Email
-                    </label>
-                    <input
-                      id="contact-email"
-                      name="sender_email"
-                      type="email"
-                      autocomplete="email"
-                      required
-                      placeholder="nama@domain.com"
-                      class="editorial-input"
-                      aria-describedby="contact-email-error"
-                    />
-                    <p id="contact-email-error" role="alert" class="text-xs font-medium text-[#B91C1C]" hidden></p>
+                    <div class="space-y-1.5">
+                      <label for="contact-email" class="block text-sm font-semibold text-[#0B0F19]">
+                        Email
+                      </label>
+                      <input
+                        id="contact-email"
+                        name="sender_email"
+                        type="email"
+                        autocomplete="email"
+                        required
+                        placeholder="nama@email.com"
+                        class="editorial-input"
+                        aria-describedby="contact-email-error"
+                      />
+                      <p id="contact-email-error" role="alert" class="text-xs font-medium text-[#B91C1C]" hidden></p>
+                    </div>
                   </div>
 
                   <div class="space-y-1.5">
@@ -952,7 +956,7 @@
                     <textarea
                       id="contact-message"
                       name="message"
-                      rows="4"
+                      rows="3"
                       required
                       maxlength="2000"
                       placeholder="Tulis pesan atau rincian kebutuhan proyek..."
@@ -971,12 +975,12 @@
               </article>
 
               <!-- Find Me + 3D Perspective Technical ID Badge (Soft Sky Blue Surface) -->
-              <article id="find-me-card" data-bento-reveal class="bento-tile bento-sky find-me-tilt-card p-6 sm:p-7 space-y-5">
+              <article id="find-me-card" data-bento-reveal class="bento-tile bento-sky find-me-tilt-card p-4 sm:p-7 space-y-4 sm:space-y-5">
                 <div id="find-me-glare" class="find-me-glare" aria-hidden="true"></div>
-                <div class="relative z-10 flex items-start justify-between gap-3 pb-4 border-b border-[rgba(15,23,42,0.14)]">
+                <div class="relative z-10 flex items-start justify-between gap-3 pb-3 sm:pb-4 border-b border-[rgba(15,23,42,0.14)]">
                   <div>
                     <span class="bento-pill bg-[#FFFFFF]">FIND ME</span>
-                    <h3 class="font-display text-xl font-bold text-[#0B0F19] mt-2">
+                    <h3 class="font-display text-lg sm:text-xl font-bold text-[#0B0F19] mt-1.5 sm:mt-2">
                       Kanal &amp; Identitas
                     </h3>
                     <p class="text-sm text-[#334155] mt-0.5">
@@ -989,7 +993,7 @@
                 </div>
 
                 <!-- Technical Operator ID Strip -->
-                <div class="relative z-10 py-3 border-b border-[rgba(15,23,42,0.14)] flex items-center justify-between gap-4">
+                <div class="relative z-10 py-2.5 sm:py-3 border-b border-[rgba(15,23,42,0.14)] flex items-center justify-between gap-4">
                   <div class="min-w-0">
                     <p id="find-me-fullname" class="font-display text-base font-bold text-[#0B0F19] truncate">
                       Muhammad Syahdan Satrio Kuncoro
@@ -1010,11 +1014,11 @@
             </div>
 
             <!-- Right Column: Live Guestbook (Crisp White Editorial Tile) -->
-            <article data-bento-reveal class="lg:col-span-7 bento-tile bento-white p-6 sm:p-7 space-y-6">
-              <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[rgba(15,23,42,0.14)]">
+            <article data-bento-reveal class="lg:col-span-7 bento-tile bento-white p-4 sm:p-7 space-y-4 sm:space-y-6">
+              <div class="flex flex-wrap items-start justify-between gap-3 pb-3 sm:pb-4 border-b border-[rgba(15,23,42,0.14)]">
                 <div>
                   <span class="bento-pill">GUESTBOOK</span>
-                  <h3 id="guestbook-count" class="font-display text-xl font-bold text-[#0B0F19] mt-2">
+                  <h3 id="guestbook-count" class="font-display text-lg sm:text-xl font-bold text-[#0B0F19] mt-1.5 sm:mt-2">
                     Komentar (1)
                   </h3>
                   <p class="text-sm text-[#475569] mt-0.5">
@@ -1026,13 +1030,13 @@
                 </span>
               </div>
 
-              <form id="guestbook-form" novalidate class="space-y-4 pb-6 border-b border-[rgba(15,23,42,0.14)]">
+              <form id="guestbook-form" novalidate class="space-y-3.5 sm:space-y-4 pb-4 sm:pb-6 border-b border-[rgba(15,23,42,0.14)]">
                 <div class="honeypot-field" aria-hidden="true">
                   <label for="guestbook-company">Company</label>
                   <input id="guestbook-company" name="company" type="text" tabindex="-1" autocomplete="off" />
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="grid grid-cols-2 gap-3 sm:gap-4">
                   <div class="space-y-1.5">
                     <label for="guestbook-name" class="block text-sm font-semibold text-[#0B0F19]">
                       Nama
@@ -1052,14 +1056,14 @@
 
                   <div class="space-y-1.5">
                     <label for="guestbook-role" class="block text-sm font-semibold text-[#0B0F19]">
-                      Role / Tag (opsional)
+                      Role (opsional)
                     </label>
                     <input
                       id="guestbook-role"
                       name="author_role"
                       type="text"
                       maxlength="40"
-                      placeholder="Contoh: Developer / Designer"
+                      placeholder="Dev / Designer"
                       class="editorial-input"
                       aria-describedby="guestbook-role-error"
                     />
@@ -1079,7 +1083,7 @@
                   <textarea
                     id="guestbook-message"
                     name="message"
-                    rows="3"
+                    rows="2"
                     required
                     maxlength="500"
                     placeholder="Tulis catatan atau umpan balik singkat..."

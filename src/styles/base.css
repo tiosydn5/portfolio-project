@@ -738,8 +738,30 @@
     border-radius: 9999px;
   }
 
+  @media (max-width: 639px) {
+    .showcase-filters-mobile {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .showcase-filters-mobile::-webkit-scrollbar {
+      display: none;
+    }
+
+    .showcase-filters-mobile > button {
+      flex-shrink: 0;
+    }
+
+    .guestbook-scroll {
+      max-height: 230px;
+    }
+  }
+
   .showcase-card {
-    flex: 0 0 86%;
+    flex: 0 0 74%;
     scroll-snap-align: start;
     min-width: 0;
     transition:

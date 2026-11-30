@@ -4,7 +4,7 @@ import { createEl, createSvgIcon } from '../lib/sanitize.js';
 function renderTimelineItem(entry, isInitiallyHidden) {
   const li = createEl('li', {
     className:
-      'py-3.5 border-b border-[rgba(15,23,42,0.14)] last:border-b-0 flex flex-col gap-1',
+      'py-2.5 sm:py-3.5 border-b border-[rgba(15,23,42,0.14)] last:border-b-0 flex flex-col gap-0.5 sm:gap-1',
   });
 
   if (isInitiallyHidden) {
@@ -108,11 +108,11 @@ export function initBentoAbout({ education, experience, techStack }) {
       if (expToggle) expToggle.hidden = true;
     } else {
       experience.forEach((item, index) => {
-        expList.appendChild(renderTimelineItem(item, index >= 3));
+        expList.appendChild(renderTimelineItem(item, index >= 2));
       });
 
       if (expToggle) {
-        if (experience.length <= 3) {
+        if (experience.length <= 2) {
           expToggle.hidden = true;
         } else {
           expToggle.hidden = false;

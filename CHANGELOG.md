@@ -199,6 +199,14 @@
 - **Verification**: Ran `npm run build` (`vite build` -> `82 modules`, `0` errors) and Playwright verification across `1280x800` & `375x812`: verified preloader appears immediately with Satrio Bot, exits cleanly at `100%`, and reveals fully decoded Hero portrait, Showcase cards, and Polaroids with `0px` overflow and `0` console/page errors.
 - **Files touched**: `index.html`, `src/components/preloader.js`, `src/main.js`, `STATE.md`, `CHANGELOG.md`.
 
+## 2026-11-30 — [Mobile UX / Responsive Layout] Mobile-Only Ultra-Compact Bento Layout (Zero Desktop Changes)
+- **Ultra-Compact Hero Above-the-Fold (`index.html`)**: Reduced mobile Hero portrait height from `470px` down to `296px` (`max-w-[144px]` cutout, `p-3.5`), exposed the left/right Cobalt framing corner plates (`w-8 h-14`) on mobile, tightened `SATRIO` heading (`clamp(2.35rem, 8.2vw, 6.25rem)`), and arranged `Kenali Profil` + `Lihat Showcase` in a 2-column row (`grid-cols-2 sm:flex`) so all 3 Hero cards (`Portrait`, `Disciplines`, and `Quick Access`) fit together on the first mobile screen.
+- **Ultra-Compact About, 2-Column Telemetry, Top-2 Mobile Experience & Horizontal 3D Folders (`index.html`, `src/components/bento-about.js`, `src/styles/animations.css`)**: Tightened mobile section padding (`py-6 px-3`, `gap-2.5`), arranged `Buka Arsip Karya` + `Kirim Pesan` side-by-side (`grid-cols-2`), compacted the `JAKARTA WIB` Telemetry card into a 2-column left-right split (WIB Clock on left, Base Location on right), scaled the mobile 4:5 Spotlight stage to `max-w-[186px]`, collapsed mobile Experience items beyond the top 2 under `#experience-toggle` (`< 1024px`), and converted the 3D Archive Directories (`#folders-grid.folders-mobile-deck`) from a 3-row vertical stack into a single-row horizontal snap-scroll deck (`flex: 0 0 74%`, `min-height: 176px`).
+- **Ultra-Compact Showcase, Polaroid & Contact/Guestbook (`index.html`, `src/components/showcase.js`, `src/styles/base.css`, `src/styles/animations.css`)**: Converted mobile Showcase tag filters into a single-row horizontal scroll strip (`.showcase-filters-mobile`), compacted mobile Showcase cards (`aspect-[16/9]`, `p-3.5`, `line-clamp-2`, `flex: 0 0 74%`) and Polaroid cards (`flex: 0 0 66%`, `max-width: 218px`), set mobile `.guestbook-scroll` to `max-height: 230px`, compacted form textareas (`rows="3"` / `rows="2"`), and placed `Nama` + `Email` (Contact) and `Nama` + `Role` (Guestbook) into 2-column mobile grids.
+- **Verification**: Ran `npm run build` (`vite build` -> `82 modules`, `0` errors) and Playwright checks across `375x812` & `1280x800` (`0px` horizontal overflow, `0` console/page errors, visual preview artifact `mobile_compact_preview.md` updated).
+- **Files touched**: `index.html`, `src/components/bento-about.js`, `src/components/showcase.js`, `src/styles/base.css`, `src/styles/animations.css`, `STATE.md`, `CHANGELOG.md`.
+
+
 
 
 
