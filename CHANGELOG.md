@@ -185,6 +185,13 @@
 - **Verification**: Ran `npm run build` (`vite build` -> `80 modules`, `0` errors) and Playwright checks (`1280x800` & `375x812`) with visually inspected screenshots: confirmed 0px edge gap on divider, matching `#0F172A` border thickness/color, clean spacing above marquee pills (`9 + 9`), `0px` horizontal overflow, and `0` console/page errors.
 - **Files touched**: `index.html`, `STATE.md`, `CHANGELOG.md`.
 
+## 2026-11-30 — [SEO / Social Sharing] Open Graph & Twitter Card Custom Thumbnail (`public/og-image.jpg`)
+- **Optimized Social Thumbnail (`public/og-image.jpg`)**: Converted and center-fitted the attached portfolio thumbnail to `1200x630` progressive JPEG (`82 KB`, well under the `500 KB` WhatsApp/social crawler limit).
+- **Open Graph & Twitter Card Meta Tags (`index.html`)**: Added `og:type` (`website`), `og:url` (`https://satrio-portfolio.vercel.app/`), `og:title`, `og:description`, `og:image` & `og:image:secure_url` (`https://satrio-portfolio.vercel.app/og-image.jpg?v=2`), `og:image:type` (`image/jpeg`), `og:image:width` (`1200`), `og:image:height` (`630`), `og:image:alt`, and `twitter:card` (`summary_large_image`), `twitter:title`, `twitter:description`, `twitter:image` (`https://satrio-portfolio.vercel.app/og-image.jpg?v=2`) inside `<head>` with zero layout, script, or backend changes.
+- **Verification**: Ran `npm run build` (`vite build` -> `80 modules`, `0` errors) and verified `dist/og-image.jpg` (`82 KB`) and all `og:*` / `twitter:*` meta tags in `dist/index.html`.
+- **Files touched**: `public/og-image.jpg`, `index.html`, `STATE.md`, `CHANGELOG.md`.
+
+
 
 
 

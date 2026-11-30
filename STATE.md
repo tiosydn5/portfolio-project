@@ -1,6 +1,6 @@
 # STATE.md — Live Project Save-Game
 
-- **Last Updated**: 2026-11-29
+- **Last Updated**: 2026-11-30
 - **Current Phase**: Phase 3 + Bright Editorial Public Overhaul + GSAP/Lenis Motion + Bright Bento Studio CMS (`/admin`) + Client-Side Portfolio Assistant Bot + Showcase Video Player Complete
 - **Overall Status**: Unified Bright Editorial Cyber-Tech Bento (Blue Edition) Portfolio (`/`) powered by `GSAP` (`ScrollTrigger`, `quickTo`, `matchMedia`) + `Lenis` smooth scrolling, interactive 100% client-side **Portfolio Assistant Bot**, and **Bright Bento Studio CMS (`/admin`)** with live Supabase hydration, drag-and-drop storage dropzones, Split Studio live profile preview, content-first Visual Card Grids, Slide-Over Drawers, rotation slider Polaroid preview, modern Inbox/Guestbook moderation, `supabase/schema.sql`, `supabase/seed.sql`, `.github/workflows/supabase-keepalive.yml`, and `.github/workflows/deploy-pages.yml`.
 
@@ -21,7 +21,7 @@
 - `.gitignore`, `.env.example`, `package.json`, `package-lock.json`, `vite.config.js`, `vercel.json`, `netlify.toml`
 - `index.html` (Public Portfolio: Bright Editorial Bento Hero Board, 2-Block `#about` Bento, Kinetic Bridge, Showcase + Sliding Tabs + Spring Modal, Periwinkle Polaroid Scatter + Lightbox, Bright Contact + 3D Find Me Tilt + Guestbook, & Footer `Kembali ke Atas` pill with hidden admin entry)
 - `admin.html` (Bright Bento Studio CMS shell: sticky header with connection pill, centered Bento Login card, icon sidebar with live badge counters, Slide-Over Drawer, floating toast, & confirmation dialog)
-- `public/favicon.svg`
+- `public/favicon.svg`, `public/og-image.jpg` (1200x630 Open Graph / Twitter Card thumbnail)
 - `public/assets/` (`hero-cutout-placeholder.svg`, `avatar-normal-placeholder.svg`, `avatar-alter-placeholder.svg`)
 - `public/assets/showcase/` (10 Studio SVG thumbnails)
 - `public/assets/polaroid/` (6 Studio Frame SVGs)
@@ -58,6 +58,7 @@
 - [x] Smooth Scroll (Lenis), GSAP Reveal Rhythm & Micro-Interaction Polish (2026-11-27): Calibrated Lenis (`lerp: 0.08`, `smoothWheel: true`, `wheelMultiplier: 0.9`, `touchMultiplier: 1.5`) synced solely to `gsap.ticker` with ref-counted background scroll locks (`pauseSmoothScroll`/`resumeSmoothScroll`) across Showcase Modal, Polaroid Lightbox, and Portfolio Bot plus expo-out `lenis.scrollTo()` for navbar/anchor navigation (`src/lib/motion-engine.js`, `src/components/portfolio-bot.js`), refined Bento/Timeline/Showcase tab reveal rhythm (`y: 28–36`, `scale: 0.97`, `duration: 0.85–0.9`, `stagger: 0.08–0.09`, `expo.out`/`power3.out`, post-hydration + fonts-ready `ScrollTrigger.refresh()` in `src/main.js`) without adding parallax/scrub to Polaroid cards, and smoothed GPU hover lifts/shadows (`cubic-bezier(0.22, 1, 0.36, 1)`) in `src/styles/base.css` & `src/styles/animations.css`; verified `npm run build` + Playwright (`1280px` & `375px`).
 - [x] Showcase Featured Auto-Pin & Visual Highlight (2026-11-29): Activated the existing `is_featured` toggle from `/admin` on the public Showcase (`src/components/showcase.js`, `src/lib/portfolio-api.js`, `src/styles/base.css`) with zero DB/SQL or `/admin` changes—stable featured-first priority sorting pins `is_featured: true` items to the front of every category tab (`Web & Apps`, `Graphic Design`, `Credentials`, `Video`) and 3D folder previews, renders a Bright Bento `Featured` pill badge (minimalist monochrome inline star SVG, `6.70:1` contrast) plus a subtle Cobalt border & `2px` accent ring (`.showcase-card.is-featured`) without disrupting grid symmetry or hover/GSAP animations, and triggers `ScrollTrigger.refresh()` after tab/filter updates; verified via `npm run build` + Playwright (`1280px` & `375px`).
 - [x] Core Stack Bento Header Divider Polish (2026-11-29): Added an edge-to-edge `border-b-[1.5px] border-[#0F172A]` horizontal divider inside the `Core Stack & Creative Tools` card (`index.html`) matching the outer Bento border, with balanced header (`py-3.5 sm:py-4`) and vertically centered marquee compartment (`py-4 sm:py-5 flex-1 flex items-center`) keeping left/right fade masks clear of the divider; verified via `npm run build` + Playwright (`1280px` & `375px`).
+- [x] Open Graph & Twitter Card Custom Thumbnail (2026-11-30): Saved and optimized the custom portfolio thumbnail at `public/og-image.jpg` (`1200x630`, progressive JPEG, `82 KB`) and wired Open Graph + Twitter Card meta tags (`og:image`, `og:image:secure_url`, `twitter:image` -> `https://satrio-portfolio.vercel.app/og-image.jpg?v=2`, `1200x630`, `summary_large_image`) inside `<head>` of `index.html`; verified `npm run build` (`dist/og-image.jpg` + `dist/index.html`).
 
 ## Active / Next Action (User Activation Checklist)
 1. Run `supabase/add_video_support.sql` once in Supabase SQL Editor (if not yet run) to add `showcase_items.video_url` and allow MP4/WebM/MOV uploads up to 50 MB in `portfolio-media` (zero additional SQL needed for the `Video` category).
