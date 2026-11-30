@@ -67,8 +67,104 @@
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Poppins:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
       />
     </noscript>
+    <style>
+      body.is-preloading {
+        overflow: hidden;
+      }
+      .page-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background-color: #07090E;
+        color: #FFFFFF;
+        will-change: transform, opacity;
+      }
+      .page-preloader[hidden] {
+        display: none !important;
+      }
+    </style>
   </head>
-  <body class="bg-[#F4F6FA] text-[#0B0F19]">
+  <body class="bg-[#F4F6FA] text-[#0B0F19] is-preloading">
+    <!-- Instant Full-Screen Satrio Bot Preloader (Zero FOUC / Zero Placeholder Flash) -->
+    <div
+      id="page-preloader"
+      class="page-preloader"
+      role="status"
+      aria-live="polite"
+      aria-label="Memuat portfolio Satrio"
+    >
+      <div class="w-full max-w-[300px] flex flex-col items-center text-center select-none">
+        <!-- Satrio Cyber Mascot SVG + subtle Cobalt halo -->
+        <div class="relative mb-5 flex items-center justify-center">
+          <div
+            class="w-20 h-20 rounded-full pointer-events-none"
+            style="background: radial-gradient(circle, rgba(37, 99, 235, 0.34) 0%, rgba(7, 9, 14, 0) 72%);"
+            aria-hidden="true"
+          ></div>
+          <div id="preloader-mascot" class="absolute w-16 h-11">
+            <svg viewBox="0 0 38 24" fill="none" aria-hidden="true" class="w-full h-full overflow-visible">
+              <line x1="19" y1="2" x2="19" y2="6" stroke="#F8FAFC" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="19" cy="2" r="2.2" fill="#2563EB" stroke="#FFFFFF" stroke-width="1" />
+              <rect x="4.5" y="10.5" width="3" height="6" rx="1.2" fill="#2563EB" />
+              <rect x="30.5" y="10.5" width="3" height="6" rx="1.2" fill="#2563EB" />
+              <path
+                d="M7 10.5C7 7.3 9.6 5.5 13 5.5H25C28.4 5.5 31 7.3 31 10.5V19C31 20.4 29.9 21.5 28.5 21.5H9.5C8.1 21.5 7 20.4 7 19V10.5Z"
+                fill="#0B0F19"
+                stroke="#FFFFFF"
+                stroke-width="2"
+                style="paint-order: stroke fill;"
+              />
+              <rect x="10.5" y="10" width="17" height="7" rx="3.5" fill="#1E293B" />
+              <rect x="13.5" y="12.2" width="3.2" height="2.8" rx="0.9" fill="#60A5FA" />
+              <rect x="21.3" y="12.2" width="3.2" height="2.8" rx="0.9" fill="#60A5FA" />
+              <rect x="11" y="20.2" width="4.5" height="3" rx="1.4" fill="#2563EB" stroke="#FFFFFF" stroke-width="0.9" />
+              <rect x="22.5" y="20.2" width="4.5" height="3" rx="1.4" fill="#2563EB" stroke="#FFFFFF" stroke-width="0.9" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Big Tabular Percentage Readout (Reference style: 81%) -->
+        <div class="flex items-baseline justify-center leading-none tracking-[-0.04em]">
+          <span
+            id="preloader-pct"
+            class="font-display font-bold font-mono-tabular text-6xl sm:text-7xl text-[#FFFFFF]"
+          >
+            0
+          </span>
+          <span class="font-display font-bold text-3xl sm:text-4xl text-[#2563EB] ml-1">%</span>
+        </div>
+
+        <!-- Thin Cobalt Progress Bar (GPU scaleX) -->
+        <div
+          id="preloader-bar-track"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-label="Persentase pemuatan aset"
+          class="w-56 sm:w-64 h-[3px] bg-[#1E293B] rounded-full overflow-hidden mt-5"
+        >
+          <div
+            id="preloader-bar-fill"
+            class="w-full h-full bg-[#2563EB] origin-left"
+            style="transform: scaleX(0); will-change: transform;"
+          ></div>
+        </div>
+
+        <!-- Dynamic Status Caption -->
+        <p
+          id="preloader-status"
+          class="font-mono-tabular text-xs font-medium text-[#94A3B8] mt-3.5"
+        >
+          Memuat assets...
+        </p>
+      </div>
+    </div>
+
     <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
 
     <header>

@@ -32,6 +32,7 @@ import { initShowcase } from './components/showcase.js';
 import { initPolaroidScatter } from './components/polaroid-scatter.js';
 import { initContactGuestbook } from './components/contact-guestbook.js';
 import { initPortfolioBot } from './components/portfolio-bot.js';
+import { createPreloader } from './components/preloader.js';
 
 function hydrateProfileFields(profile) {
   const heroDisplayEl = document.getElementById('hero-display-name');
@@ -91,8 +92,9 @@ function hydrateProfileFields(profile) {
 
 async function bootstrapPortfolio() {
   initSmoothScroll();
+  const preloader = createPreloader();
+
   initNavbar();
-  initHeroParallax();
   initSpotlightAvatar();
   initTelemetryClock();
   initTactileControls();
@@ -158,6 +160,12 @@ async function bootstrapPortfolio() {
   });
 
   initFooterShortcut();
+
+  // Wait for critical images (Hero, Spotlight, Showcase, Polaroids) + fonts to finish decoding
+  await preloader.preloadBundleAssets(bundle);
+  await preloader.finish();
+
+  initHeroParallax();
   initSectionReveals();
   refreshMotion();
 

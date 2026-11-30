@@ -191,6 +191,15 @@
 - **Verification**: Ran `npm run build` (`vite build` -> `80 modules`, `0` errors) and verified `dist/og-image.jpg` (`82 KB`) and all `og:*` / `twitter:*` meta tags in `dist/index.html`.
 - **Files touched**: `public/og-image.jpg`, `index.html`, `STATE.md`, `CHANGELOG.md`.
 
+## 2026-11-30 — [Loading Experience & Asset Preloader] Full-Screen Satrio Bot Preloader (Zero Placeholder Flash)
+- **Instant Frame-0 Preloader Overlay (`index.html`)**: Added `#page-preloader` directly inside `<body>` with critical inline CSS (`background-color: #07090E`, `z-index: 9999`) so the loading screen renders immediately on frame 0—completely hiding the initial SVG sketch placeholders while Supabase data and real images load in the background.
+- **Satrio Bot + Percentage Readout + Real Asset Preloading (`src/components/preloader.js`, `src/main.js`)**:
+  - Built the reference-inspired Obsidian preloader featuring the floating Satrio Cyber Mascot SVG above a large `tabular-nums` percentage readout (`0%`–`100%`) with Cobalt `%`, GPU-composited `scaleX` progress bar, and live status captions (`Menghubungkan data portfolio...` -> `Memuat gambar & visual karya...` -> `Siap ditampilkan`).
+  - Preloads and decodes the live Supabase profile/Hero/Spotlight portraits, top Showcase thumbnails, all 6 Polaroid snapshots, and `document.fonts.ready` (with per-image `4.5s` and global `8.5s` safety timeouts) before lifting the curtain (`opacity: 0, yPercent: -4, ease: expo.out`) and firing `initHeroParallax()` + `initSectionReveals()`.
+- **Verification**: Ran `npm run build` (`vite build` -> `82 modules`, `0` errors) and Playwright verification across `1280x800` & `375x812`: verified preloader appears immediately with Satrio Bot, exits cleanly at `100%`, and reveals fully decoded Hero portrait, Showcase cards, and Polaroids with `0px` overflow and `0` console/page errors.
+- **Files touched**: `index.html`, `src/components/preloader.js`, `src/main.js`, `STATE.md`, `CHANGELOG.md`.
+
+
 
 
 
